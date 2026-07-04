@@ -1,0 +1,520 @@
+/* ==========================================================================
+   1)                     المتغيرات العامة  
+   ========================================================================== */
+:root {
+  --primary-color: #1e3a8a;      /* الأزرق الداكن الوقور كما بالوصف*/
+  --secondary-color: #0d9488;    /* أخضر زبرجدي/تيل كما بالوصف*/
+  --alert-color: #e11d48;        /* أحمر حيوي لنداءات الاستغاثة */
+  --bg-color: #f8fafc;           /* رمادي صخري ناعم جداً لخلفية الموقع */
+  --card-bg: rgba(255, 255, 255, 0.85);
+
+  --shadow-depth: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+  --glass-blur: blur(8px);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.2);
+  --transition-hover: all 0.3s ease;
+
+  --font-heading: 'Cairo', sans-serif;
+  --font-body: 'Tajawal', sans-serif;
+
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+}
+
+/* ==========================================================================
+   2) Reset أساسي ومظهر عام
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ملاحظة: تم توليد تأثيرات الزجاج (Glassmorphism) المعقدة وحسابات الشفافية أدناه بالتعاون مع أداة الذكاء الاصطناعي Gemini */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--shadow-depth);
+  border-radius: 16px;
+  transition: var(--transition-hover);
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+}
+
+/* التنسيق الموحد للمدخلات */
+.form-group input,
+.form-group textarea,
+.form-group select {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.6);
+  transition: var(--transition-hover);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.25);
+}
+
+.btn-primary,
+.btn-secondary {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.8rem 2.2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition-hover);
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 18px rgba(30, 58, 138, 0.45);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 2px solid var(--text-muted);
+  color: var(--text-muted);
+}
+
+.btn-secondary:hover {
+  border-color: var(--text-dark);
+  color: var(--text-dark);
+}
+
+/* ==========================================================================
+   3) الهيدر وشريط التنقل (Header & Navbar)
+   ========================================================================== */
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: var(--glass-border);
+  box-shadow: var(--shadow-depth);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.logo-icon { font-size: 1.8rem; }
+.logo h1 {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--primary-color);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: var(--transition-hover);
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--primary-color);
+  border-bottom-color: var(--secondary-color);
+}
+
+.btn-urgent {
+  background: var(--alert-color);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 50px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+  transition: var(--transition-hover);
+}
+
+.btn-urgent:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(225, 29, 72, 0.45);
+}
+
+.menu-checkbox { display: none; }
+.menu-toggle {
+  display: none;
+  font-size: 1.7rem;
+  cursor: pointer;
+  color: var(--text-dark);
+  user-select: none;
+}
+
+/* ==========================================================================
+   4) التجاوب مع الشاشات المتعددة (Media Queries)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--card-bg);
+    backdrop-filter: var(--glass-blur);
+    border-bottom: var(--glass-border);
+    box-shadow: var(--shadow-depth);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  #menuToggle:checked ~ .nav-links { max-height: 400px; }
+  .nav-links li {
+    padding: 1rem 2rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  .menu-toggle { display: block; }
+}
+
+@media (max-width: 480px) {
+  .navbar { padding: 0.8rem 1.2rem; }
+  .btn-urgent { padding: 0.5rem 1rem; font-size: 0.8rem; }
+  .logo h1 { font-size: 1.1rem; }
+}
+
+/* ==========================================================================
+   5) لوحة الإحصائيات العامة — استخدام ثابت لـ CSS Grid
+   ========================================================================== */
+.stats-section { padding: 4rem 2rem; }
+.section-container { max-width: 1400px; margin: 0 auto; }
+.section-title { font-size: 2rem; text-align: center; margin-bottom: 0.4rem; }
+.section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 2.5rem; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.stat-card {
+  padding: 2.2rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  border-top: 4px solid var(--secondary-color);
+}
+
+.stat-icon { font-size: 2.4rem; }
+.stat-number {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--primary-color);
+}
+.stat-label { color: var(--text-muted); font-weight: 600; }
+
+.stat-card--alert { border-top-color: var(--alert-color); }
+.stat-card--alert .stat-number { color: var(--alert-color); }
+
+@media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .stats-grid { grid-template-columns: 1fr; } .section-title { font-size: 1.5rem; } }
+
+/* ==========================================================================
+   6) نموذج تسجيل عائلة جديدة
+   ========================================================================== */
+.registration-section { padding: 4rem 2rem; }
+.registration-form { max-width: 900px; margin: 0 auto; padding: 2.5rem; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.form-group--full { grid-column: 1 / -1; }
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-group label { font-weight: 700; font-size: 0.95rem; }
+.form-group textarea { resize: vertical; min-height: 90px; }
+.form-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+@media (max-width: 700px) { .form-grid { grid-template-columns: 1fr; } .registration-form { padding: 1.5rem; } }
+
+/* ==========================================================================
+   7) جدول توزيع المساعدات
+   ========================================================================== */
+.aid-section { padding: 4rem 2rem; }
+.table-wrapper { padding: 1.5rem; overflow-x: auto; }
+.aid-table { width: 100%; min-width: 600px; border-collapse: collapse; }
+
+.aid-table thead th {
+  text-align: start;
+  padding: 1rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: #fff;
+  background: var(--primary-color);
+  white-space: nowrap;
+}
+
+.aid-table thead th:first-child { border-radius: 10px 0 0 0; }
+.aid-table thead th:last-child { border-radius: 0 10px 0 0; }
+.aid-table tbody td { padding: 0.9rem 1rem; border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
+.aid-table tbody tr:nth-child(even) { background: rgba(0, 0, 0, 0.02); }
+.aid-table tbody tr:hover { background: rgba(30, 58, 138, 0.08); }
+
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge--relief {
+  background: rgba(13, 148, 136, 0.12);
+  color: var(--secondary-color);
+}
+
+.badge--medical {
+  background: rgba(225, 29, 72, 0.12);
+  color: var(--alert-color);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.status--done { color: #16a34a; }
+.status--pending { color: #d97706; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) { .aid-table th, .aid-table td { padding: 0.65rem 0.75rem; font-size: 0.85rem; } }
+
+/* ==========================================================================
+   8) نداءات الاستغاثة (أولوية مرئية مستمرة عن طريق النبض)
+   ========================================================================== */
+.urgent-section {
+  padding: 4rem 2rem;
+  background: linear-gradient(180deg, transparent, rgba(225, 29, 72, 0.04));
+}
+
+.urgent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.urgent-card {
+  padding: 2rem;
+  position: relative;
+  border-inline-start: 5px solid var(--alert-color);
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: var(--shadow-depth), 0 0 0 0 rgba(225, 29, 72, 0.25); }
+  50% { box-shadow: var(--shadow-depth), 0 0 0 10px rgba(225, 29, 72, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) { .urgent-card { animation: none; } }
+
+.urgent-card__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.urgent-icon { font-size: 2rem; }
+.urgent-priority {
+  background: var(--alert-color);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+.urgent-card__title { font-size: 1.1rem; margin-bottom: 0.6rem; }
+.urgent-card__desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.4rem; }
+
+.btn-urgent-card {
+  display: inline-block;
+  background: transparent;
+  border: 2px solid var(--alert-color);
+  color: var(--alert-color);
+  padding: 0.55rem 1.3rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: var(--transition-hover);
+}
+
+.btn-urgent-card:hover {
+  background: var(--alert-color);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   9) قسم تواصل معنا
+   ========================================================================== */
+.contact-section { padding: 4rem 2rem; }
+.contact-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; align-items: start; }
+
+.contact-info {
+  background: var(--primary-color);
+  color: #fff;
+  border-radius: 16px;
+  box-shadow: var(--shadow-depth);
+  padding: 2.5rem;
+}
+
+.contact-info h3 { font-size: 1.3rem; margin-bottom: 1.5rem; }
+.contact-info__list { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+.contact-info__list li { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.95rem; line-height: 1.6; }
+.contact-info__icon { font-size: 1.2rem; }
+.contact-info__social { display: flex; gap: 1rem; }
+
+.contact-info__social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 1.2rem;
+  transition: var(--transition-hover);
+}
+
+.contact-info__social a:hover { background: rgba(255, 255, 255, 0.3); transform: translateY(-3px); }
+.contact-form { padding: 2.5rem; display: flex; flex-direction: column; gap: 1.3rem; }
+.contact-form__submit { align-self: flex-start; }
+
+@media (max-width: 900px) { .contact-layout { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   10) الفوتر (Footer)
+   ========================================================================== */
+.main-footer { background: var(--text-dark); color: #fff; padding: 3.5rem 2rem 1.5rem; }
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2.5rem;
+  max-width: 1400px;
+  margin: 0 auto 2rem;
+}
+
+.footer-brand { flex: 1 1 260px; }
+.footer-brand h3 { font-size: 1.3rem; margin-bottom: 0.6rem; }
+.footer-brand p { color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; line-height: 1.7; max-width: 320px; }
+
+.footer-links h4, .footer-social h4 { font-size: 1rem; margin-bottom: 1rem; font-family: var(--font-heading); }
+.footer-links ul { display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-links a { color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; transition: var(--transition-hover); }
+.footer-links a:hover { color: var(--primary-color); }
+
+.footer-social__icons { display: flex; gap: 0.8rem; }
+.footer-social__icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 1.1rem;
+  transition: var(--transition-hover);
+}
+
+.footer-social__icons a:hover { background: var(--primary-color); transform: translateY(-3px); }
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.back-to-top { font-weight: 600; transition: var(--transition-hover); }
+.back-to-top:hover { color: var(--primary-color); transform: translateY(-3px); }
+
+@media (max-width: 600px) { .footer-bottom { flex-direction: column; text-align: center; } }
